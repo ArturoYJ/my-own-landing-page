@@ -1,153 +1,110 @@
-/* Stack Section Styles */
+/* Stack Section Styles — Responsive Bento Grid */
 
 .stackSection {
   position: relative;
   z-index: 2;
   padding: var(--section-padding-vertical) var(--section-padding-horizontal);
-  background: transparent;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .container {
-  max-width: 1100px;
+  max-width: var(--container-max);
   margin: 0 auto;
-}
-
-/* Section Header */
-.sectionLabel {
-  margin-bottom: 1rem;
 }
 
 .sectionTitle {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-size: clamp(1.85rem, 4.5vw, 2.75rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1;
+  line-height: 1.08;
   margin-bottom: 0.75rem;
+  color: var(--text-primary);
 }
 
 .sectionDescription {
   color: var(--text-secondary);
   font-size: 1rem;
-  max-width: 540px;
-  line-height: 1.5;
-  margin-bottom: 4rem;
-}
-
-/* Skills Grid */
-.skillsGridWrapper {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 0.5rem;
+  max-width: 580px;
+  line-height: 1.65;
+  margin-bottom: 3rem;
 }
 
 .skillsGrid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
-  min-width: 914px;
 }
 
-/* Stack Column */
 .stackCol {
-  opacity: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
   min-width: 0;
 }
 
 .categoryHeader {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(148, 142, 157, 0.06);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .categoryIcon {
-  font-size: 1.2rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .categoryTitle {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.02rem;
   font-weight: 600;
   letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
-/* Skills List */
 .skillsList {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.6rem;
 }
 
 .skillRow {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.6rem 1rem;
-  background: rgba(10, 10, 10, 0.4);
-  border: 1px solid rgba(148, 142, 157, 0.06);
-  border-radius: 4px;
-  transition: all 0.3s var(--transition-base);
-  opacity: 1;
+  gap: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .skillRow:hover {
-  background: rgba(148, 142, 157, 0.04);
-  border-color: rgba(148, 142, 157, 0.12);
+  background-color: color-mix(in srgb, var(--group-color) 14%, transparent);
+  border-color: color-mix(in srgb, var(--group-color) 45%, transparent);
   transform: translateX(4px);
 }
 
 .skillIcon {
-  font-size: 1rem;
   width: 20px;
-  text-align: center;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
 .skillName {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-primary);
   font-weight: 400;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .stackSection {
-    padding: 4rem var(--section-padding-horizontal);
-  }
-
-  .skillsGrid {
-    gap: 0.85rem;
-  }
-
-  .stackCol {
-    min-width: 0;
-  }
-}
-
-@media (max-width: 640px) {
-  .sectionDescription {
-    margin-bottom: 2.5rem;
-  }
-}
-
-.skillRow {
-  background: rgba(10, 10, 10, 0.4);
-  border: 1px solid rgba(148, 142, 157, 0.06);
-  /* Definimos la transición para el Compositor Thread */
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
-              background-color 0.3s ease, 
-              border-color 0.3s ease;
-  will-change: transform;
-}
-
-.skillRow:hover {
-  /* Utilizamos funciones de color CSS relativas si el navegador lo soporta, 
-     o emulamos el canal alpha usando variables y color-mix */
-  background-color: color-mix(in srgb, var(--group-color) 15%, transparent);
-  border-color: color-mix(in srgb, var(--group-color) 50%, transparent);
-  transform: translateX(5px) scale(1.02);
 }

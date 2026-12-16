@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Stack from "@/components/Stack";
 import About from "@/components/About";
@@ -10,21 +11,19 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 export default function Home() {
   return (
     <>
-      {/* Frame video background — bottommost layer */}
       <ErrorBoundary>
         <FrameBackground />
       </ErrorBoundary>
 
-      {/* Background effects */}
       <div className="dot-grid" aria-hidden="true" />
       <div className="noise-overlay" aria-hidden="true" />
 
-      {/* App shell */}
       <Nav />
       <main>
         <Hero />
-        <Stack />
+        <Experience />
         <Projects />
+        <Stack />
         <About />
         <Contact />
       </main>

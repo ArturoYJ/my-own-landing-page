@@ -1,0 +1,137 @@
+.carouselFrame {
+  margin-bottom: 2.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  outline: none;
+}
+
+.carouselFrame:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+.frameHeader {
+  height: 34px;
+  padding: 0 1rem;
+  background: #0d0d11;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chromeDots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chromeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.counter {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.slideNext {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: slideInFromRight 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.slidePrev {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: slideInFromLeft 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideNext,
+  .slidePrev {
+    animation: none;
+  }
+}
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(8, 8, 12, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  z-index: 10;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.navButtonPrev {
+  left: 1rem;
+}
+
+.navButtonNext {
+  right: 1rem;
+}
+
+.navButton:hover {
+  background: var(--carousel-accent, var(--accent-primary));
+  border-color: var(--carousel-accent, var(--accent-primary));
+  color: #08080a;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.dotsBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #09090c;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dotButton {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition:
+    width 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.dotButtonActive {
+  width: 24px;
+  background: var(--carousel-accent, var(--accent-primary));
+}

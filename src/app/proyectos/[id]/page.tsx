@@ -4,6 +4,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import ProjectCarousel from "@/components/ProjectCarousel";
 import { projects, projectsById } from "@/data/projects";
+import styles from "./ProjectDetail.module.css";
 
 type Params = { id: string };
 
@@ -11,243 +12,174 @@ export async function generateStaticParams() {
   return projects.map((project) => ({ id: project.id }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
   const { id } = await params;
   const project = projectsById[id];
   if (!project) return {};
+
   return {
     title: `${project.title} — Arturo Yion Jaime`,
     description: project.overview,
+    alternates: {
+      canonical: `/proyectos/${project.id}`,
+    },
+    openGraph: {
+      title: `${project.title} — ${project.subtitle}`,
+      description: project.overview,
+      url: `https://arturoyion.com/proyectos/${project.id}`,
+      type: "article",
+    },
   };
 }
 
-export default async function ProjectDetail({ params }: { params: Promise<Params> }) {
+export default async function ProjectDetail({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
   const { id } = await params;
   const project = projectsById[id];
   if (!project) notFound();
 
+  const currentIndex = projects.findIndex((p) => p.id === project.id);
+  const nextProject = projects[(currentIndex + 1) % projects.length];
+
   return (
     <>
-      {/* Background Effects (No Video) */}
       <div className="dot-grid" aria-hidden="true" />
       <div className="noise-overlay" aria-hidden="true" />
 
       <Nav />
-      <main
-        style={{
-          minHeight: "100vh",
-          background: "var(--bg-base)",
-          color: "var(--text-primary)",
-          paddingTop: "80px",
-        }}
-      >
-        {/* Hero del proyecto */}
-        <div
-          style={{
-            position: "relative",
-            padding: "5rem 0 1.5rem",
-            overflow: "hidden",
-          }}
-        >
-          {/* Gradient accent background */}
+      <main className={styles.main}>
+        <div className={styles.heroHeader}>
           <div
+            className={styles.heroGlow}
             style={{
-              position: "absolute",
-              inset: 0,
-              background: `radial-gradient(ellipse 60% 60% at 80% 50%, ${project.accent}08, transparent)`,
-              pointerEvents: "none",
+              background: `radial-gradient(ellipse 60% 60% at 80% 50%, ${project.accent}10, transparent)`,
             }}
+            aria-hidden="true"
           />
 
-          <div style={{ maxWidth: "1300px", margin: "0 auto", padding: "0 2rem", position: "relative" }}>
-            {/* Back link */}
-            <Link
-              href="/#proyectos"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.75rem",
-                color: "var(--text-muted)",
-                textDecoration: "none",
-                marginBottom: "2.5rem",
-                transition: "color 0.2s",
-              }}
-            >
-              ← Volver a proyectos
+          <div className={styles.headerInner}>
+            <Link href="/#proyectos" className={styles.backLink}>
+              <span aria-hidden="true">←</span> Volver a proyectos
             </Link>
 
             <div className="section-label">
-              <span className="accent-line" />
-              {project.year}
+              <span className="accent-line" aria-hidden="true" />
+              {project.year} · {project.architectureLabel}
             </div>
 
-            <h1
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
-                fontWeight: 700,
-                letterSpacing: "-0.04em",
-                lineHeight: 1.0,
-                marginBottom: "0.5rem",
-              }}
-            >
-              {project.title}
-            </h1>
-            <p style={{ fontSize: "1.1rem", color: project.accent, fontWeight: 500 }}>
+            <h1 className={styles.title}>{project.title}</h1>
+            <p className={styles.subtitle} style={{ color: project.accent }}>
               {project.subtitle}
             </p>
           </div>
         </div>
 
-        {/* Content */}
-        <div
-          className="project-detail-grid"
-          style={{
-            maxWidth: "1300px",
-            margin: "0 auto",
-            padding: "0.5rem 2rem 6rem",
-            display: "grid",
-            gridTemplateColumns: "1fr 380px",
-            gap: "5rem",
-            alignItems: "start",
-          }}
-        >
-          {/* Left — main content */}
+        <div className={styles.contentGrid}>
           <div>
-            {/* Carousel */}
             <ProjectCarousel
               images={project.images}
               title={project.title}
               accent={project.accent}
               fit={project.fit}
               aspectRatio={project.aspectRatio}
+              bgColor={project.bgColor}
             />
 
-            {/* Overview */}
-            <h2
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "1.4rem",
-                fontWeight: 700,
-                letterSpacing: "-0.02em",
-                marginBottom: "1rem",
-                color: "var(--text-primary)",
-              }}
-            >
-              Descripción general
-            </h2>
-            <p
-              style={{
-                fontSize: "0.95rem",
-                color: "var(--text-secondary)",
-                lineHeight: 1.8,
-                marginBottom: "3rem",
-              }}
-            >
-              {project.overview}
-            </p>
+            <div className={styles.metricsRow}>
+              {project.metrics.map((metric) => (
+                <div key={metric.label} className={styles.metricCard}>
+                  <div
+                    className={styles.metricValue}
+                    style={{ color: project.accent }}
+                  >
+                    {metric.value}
+                  </div>
+                  <div className={styles.metricLabel}>{metric.label}</div>
+                </div>
+              ))}
+            </div>
 
-            {/* Challenges */}
-            <h2
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "1.4rem",
-                fontWeight: 700,
-                letterSpacing: "-0.02em",
-                marginBottom: "1rem",
-                color: "var(--text-primary)",
-              }}
-            >
-              Desafíos
-            </h2>
-            <ul
-              style={{
-                listStyle: "none",
-                display: "flex",
-                flexDirection: "column",
-                gap: "0.75rem",
-                marginBottom: "3rem",
-              }}
-            >
-              {project.challenges.map((c, i) => (
-                <li key={i} style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
-                  <span style={{ color: project.accent, fontFamily: "var(--font-mono)", fontSize: "0.8rem", marginTop: "2px", flexShrink: 0 }}>
+            <h2 className={styles.sectionHeading}>Descripción general</h2>
+            <p className={styles.overview}>{project.overview}</p>
+
+            <h2 className={styles.sectionHeading}>Desafíos técnicos</h2>
+            <ul className={styles.list}>
+              {project.challenges.map((challenge, i) => (
+                <li key={i} className={styles.listItem}>
+                  <span
+                    className={styles.listIndex}
+                    style={{ color: project.accent }}
+                    aria-hidden="true"
+                  >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span style={{ fontSize: "0.9rem", color: "var(--text-secondary)", lineHeight: 1.65 }}>
-                    {c}
-                  </span>
+                  <span className={styles.listText}>{challenge}</span>
                 </li>
               ))}
             </ul>
 
-            {/* Results */}
-            <h2
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "1.4rem",
-                fontWeight: 700,
-                letterSpacing: "-0.02em",
-                marginBottom: "1rem",
-                color: "var(--text-primary)",
-              }}
-            >
-              Resultados
-            </h2>
-            <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-              {project.results.map((r, i) => (
-                <li key={i} style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
-                  <span style={{ color: project.accent, fontSize: "0.9rem", flexShrink: 0, marginTop: "1px" }}>✓</span>
-                  <span style={{ fontSize: "0.9rem", color: "var(--text-secondary)", lineHeight: 1.65 }}>{r}</span>
+            <h2 className={styles.sectionHeading}>Resultados</h2>
+            <ul className={styles.list}>
+              {project.results.map((result, i) => (
+                <li key={i} className={styles.listItem}>
+                  <span
+                    className={styles.listIndex}
+                    style={{ color: project.accent }}
+                    aria-hidden="true"
+                  >
+                    ✓
+                  </span>
+                  <span className={styles.listText}>{result}</span>
                 </li>
               ))}
             </ul>
+
+            <Link
+              href={`/proyectos/${nextProject.id}`}
+              className={styles.nextProjectCard}
+            >
+              <div>
+                <p className={styles.nextEyebrow}>Siguiente caso de estudio</p>
+                <p className={styles.nextTitle}>
+                  {nextProject.title} — {nextProject.architectureLabel}
+                </p>
+              </div>
+              <span
+                className={styles.nextArrow}
+                style={{ color: nextProject.accent }}
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </Link>
           </div>
 
-          {/* Right — sidebar */}
-          <aside
-            className="project-detail-sidebar"
-            style={{
-              position: "relative",
-            }}
-          >
-            <div
-              className="project-detail-sticky"
-              style={{
-                position: "sticky",
-                top: "100px",
-                height: "fit-content",
-                zIndex: 10,
-              }}
-            >
-              {/* Tech stack */}
+          <aside className={styles.sidebar}>
+            <div className={styles.stickyBox}>
               <div
-                style={{
-                  background: "var(--bg-card)",
-                  border: `1px solid ${project.accent}20`,
-                  borderRadius: "12px",
-                  padding: "1.5rem",
-                  marginBottom: "1.25rem",
-                }}
+                className={styles.sidebarCard}
+                style={{ borderColor: `${project.accent}28` }}
               >
-                <div className="section-label" style={{ marginBottom: "1rem" }}>
-                  <span className="accent-line" />
+                <div className={`section-label ${styles.sidebarLabel}`}>
+                  <span className="accent-line" aria-hidden="true" />
                   Stack
                 </div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                <div className={styles.tagsWrap}>
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
+                      className={styles.tag}
                       style={{
-                        fontFamily: "var(--font-mono)",
-                        fontSize: "0.68rem",
-                        padding: "4px 10px",
-                        borderRadius: "4px",
                         background: `${project.accent}12`,
                         color: project.accent,
-                        border: `1px solid ${project.accent}25`,
+                        borderColor: `${project.accent}28`,
                       }}
                     >
                       {tag}
@@ -256,44 +188,23 @@ export default async function ProjectDetail({ params }: { params: Promise<Params
                 </div>
               </div>
 
-              {/* Links */}
-              <div
-                style={{
-                  background: "var(--bg-card)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "12px",
-                  padding: "1.5rem",
-                }}
-              >
-                <div className="section-label" style={{ marginBottom: "1rem" }}>
-                  <span className="accent-line" />
-                  Links
+              <div className={styles.sidebarCard}>
+                <div className={`section-label ${styles.sidebarLabel}`}>
+                  <span className="accent-line" aria-hidden="true" />
+                  Repositorio
                 </div>
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    padding: "0.75rem 1rem",
-                    borderRadius: "8px",
-                    background: "var(--bg-elevated)",
-                    border: "1px solid var(--border)",
-                    color: "var(--text-primary)",
-                    textDecoration: "none",
-                    fontSize: "0.85rem",
-                    fontWeight: 500,
-                    transition: "border-color 0.2s",
-                  }}
+                  className={styles.repoLink}
                 >
-                  <span>Ver en GitHub</span>
-                  <span style={{ color: "var(--text-muted)" }}>↗</span>
+                  <span>Ver código en GitHub</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
-        </aside>
+          </aside>
         </div>
       </main>
     </>

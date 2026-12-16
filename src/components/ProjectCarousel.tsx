@@ -1,35 +1,69 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import Image from "next/image";
+import styles from "./ProjectCarousel.module.css";
 
 interface ProjectCarouselProps {
-  images: string[];
+  images: readonly string[];
   title: string;
   accent: string;
   fit?: "cover" | "contain";
   aspectRatio?: string;
+  bgColor?: string;
 }
 
-const CheatLeft = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-);
+function ChevronLeft() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points="15 18 9 12 15 6" />
+    </svg>
+  );
+}
 
-const CheatRight = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-);
+function ChevronRight() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points="9 18 15 12 9 6" />
+    </svg>
+  );
+}
 
-export default function ProjectCarousel({ 
-  images, 
-  title, 
+export default function ProjectCarousel({
+  images,
+  title,
   accent,
   fit = "cover",
-  aspectRatio = "16/9"
+  aspectRatio = "16 / 9",
+  bgColor = "#07070a",
 }: ProjectCarouselProps) {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [direction, setDirection] = useState<"next" | "prev">("next");
+  const pointerStartX = useRef<number | null>(null);
 
   if (!images || images.length === 0) return null;
+
+  const hasMultiple = images.length > 1;
 
   const nextImage = () => {
     setDirection("next");
@@ -41,115 +75,121 @@ export default function ProjectCarousel({
     setCurrentIdx((prev) => (prev - 1 + images.length) % images.length);
   };
 
+  const goToIndex = (index: number) => {
+    if (index === currentIdx) return;
+    setDirection(index > currentIdx ? "next" : "prev");
+    setCurrentIdx(index);
+  };
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!hasMultiple) return;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      nextImage();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      prevImage();
+    }
+  };
+
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    pointerStartX.current = e.clientX;
+  };
+
+  const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (pointerStartX.current === null || !hasMultiple) return;
+    const deltaX = e.clientX - pointerStartX.current;
+    pointerStartX.current = null;
+    if (Math.abs(deltaX) < 40) return;
+    if (deltaX < 0) {
+      nextImage();
+    } else {
+      prevImage();
+    }
+  };
+
   return (
     <div
-      style={{
-        marginBottom: "3rem",
-        aspectRatio: aspectRatio,
-        position: "relative",
-        overflow: "hidden",
-      }}
-      className="project-carousel-group"
+      tabIndex={hasMultiple ? 0 : undefined}
+      onKeyDown={handleKeyDown}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={`Galería de ${title}`}
+      className={styles.carouselFrame}
+      style={{ "--carousel-accent": accent } as CSSProperties}
     >
-      {/* Main Image Container with transition */}
-      <div 
-        key={currentIdx}
-        style={{ 
-          position: "relative", 
-          width: "100%", 
-          height: "100%",
-          animation: `${direction === "next" ? "slideInFromRight" : "slideInFromLeft"} 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards`
-        }}
-      >
-        <Image
-          src={images[currentIdx]}
-          alt={`Captura ${currentIdx + 1} de ${title}`}
-          fill
-          sizes="(max-width: 1200px) 100vw, 1000px"
-          style={{ 
-            objectFit: fit,
-          }}
-          priority
-        />
+      <div className={styles.frameHeader} aria-hidden="true">
+        <div className={styles.chromeDots}>
+          <span className={styles.chromeDot} />
+          <span className={styles.chromeDot} />
+          <span className={styles.chromeDot} />
+        </div>
+        <span className={styles.counter}>
+          {String(currentIdx + 1).padStart(2, "0")} /{" "}
+          {String(images.length).padStart(2, "0")}
+        </span>
       </div>
 
-      {/* Navigation Arrows */}
-      {images.length > 1 && (
-        <>
-          <button
-            onClick={prevImage}
-            style={{
-              position: "absolute",
-              left: "1.25rem",
-              top: "50%",
-              transform: "translateY(-50%)",
-              background: "rgba(10, 10, 10, 0.15)",
-              backdropFilter: "blur(12px)",
-              border: "1px solid rgba(255, 255, 255, 0.05)",
-              borderRadius: "50%",
-              width: "48px",
-              height: "48px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              cursor: "pointer",
-              color: "white",
-              zIndex: 10,
-              transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
-            }}
-            onMouseOver={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.background = accent;
-              (e.currentTarget as HTMLButtonElement).style.borderColor = accent;
-              (e.currentTarget as HTMLButtonElement).style.transform = "translateY(-50%) scale(1.1)";
-            }}
-            onMouseOut={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.background = "rgba(10, 10, 10, 0.15)";
-              (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255, 255, 255, 0.05)";
-              (e.currentTarget as HTMLButtonElement).style.transform = "translateY(-50%) scale(1)";
-            }}
-            aria-label="Imagen anterior"
-          >
-            <CheatLeft />
-          </button>
-          <button
-            onClick={nextImage}
-            style={{
-              position: "absolute",
-              right: "1.25rem",
-              top: "50%",
-              transform: "translateY(-50%)",
-              background: "rgba(10, 10, 10, 0.15)",
-              backdropFilter: "blur(12px)",
-              border: "1px solid rgba(255, 255, 255, 0.05)",
-              borderRadius: "50%",
-              width: "48px",
-              height: "48px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              cursor: "pointer",
-              color: "white",
-              zIndex: 10,
-              transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
-            }}
-            onMouseOver={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.background = accent;
-              (e.currentTarget as HTMLButtonElement).style.borderColor = accent;
-              (e.currentTarget as HTMLButtonElement).style.transform = "translateY(-50%) scale(1.1)";
-            }}
-            onMouseOut={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.background = "rgba(10, 10, 10, 0.15)";
-              (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255, 255, 255, 0.05)";
-              (e.currentTarget as HTMLButtonElement).style.transform = "translateY(-50%) scale(1)";
-            }}
-            aria-label="Siguiente imagen"
-          >
-            <CheatRight />
-          </button>
-        </>
+      <div
+        className={styles.stage}
+        style={{ aspectRatio, backgroundColor: bgColor }}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+      >
+        <div
+          key={currentIdx}
+          className={direction === "next" ? styles.slideNext : styles.slidePrev}
+        >
+          <Image
+            src={images[currentIdx]}
+            alt={`Captura ${currentIdx + 1} de ${title}`}
+            fill
+            sizes="(max-width: 1120px) 100vw, 720px"
+            style={{ objectFit: fit }}
+            priority={currentIdx === 0}
+            fetchPriority={currentIdx === 0 ? "high" : "auto"}
+          />
+        </div>
+
+        {hasMultiple && (
+          <>
+            <button
+              type="button"
+              onClick={prevImage}
+              className={`${styles.navButton} ${styles.navButtonPrev}`}
+              aria-label="Imagen anterior"
+            >
+              <ChevronLeft />
+            </button>
+            <button
+              type="button"
+              onClick={nextImage}
+              className={`${styles.navButton} ${styles.navButtonNext}`}
+              aria-label="Siguiente imagen"
+            >
+              <ChevronRight />
+            </button>
+          </>
+        )}
+      </div>
+
+      {hasMultiple && (
+        <div className={styles.dotsBar} role="tablist" aria-label="Diapositivas">
+          {images.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              role="tab"
+              aria-selected={idx === currentIdx}
+              aria-label={`Ir a la imagen ${idx + 1}`}
+              onClick={() => goToIndex(idx)}
+              className={`${styles.dotButton} ${
+                idx === currentIdx ? styles.dotButtonActive : ""
+              }`}
+            />
+          ))}
+        </div>
       )}
-
-
     </div>
   );
 }

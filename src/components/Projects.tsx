@@ -1,141 +1,124 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useObserverAnimation } from "@/hooks/useObserverAnimation";
-import { projects } from "@/data/projects";
+import FadeIn from "@/components/FadeIn";
+import { projects, type ProjectData } from "@/data/projects";
 import styles from "./Projects.module.css";
 
-
 export default function Projects() {
-  const sectionRef = useObserverAnimation({
-    selector: ".project-row",
-    duration: 800,
-    staggerDelay: 180,
-    threshold: 0.1,
-  });
-
   return (
-    <section
-      ref={sectionRef}
-      id="proyectos"
-      className={styles.projectsSection}
-    >
-      {/* Section header */}
-      <div className={styles.sectionHeader}>
-        <div className={`section-label ${styles.sectionLabel}`}>
-          <span className="accent-line" />
+    <section id="proyectos" className={styles.projectsSection}>
+      <FadeIn className={styles.sectionHeader}>
+        <div className="section-label">
+          <span className="accent-line" aria-hidden="true" />
           Proyectos Destacados
         </div>
-        <h2 className={styles.sectionTitle}>
-          Lo que he construido
-        </h2>
+        <h2 className={styles.sectionTitle}>Sistemas en Producción y Arquitectura</h2>
         <p className={styles.sectionDescription}>
-          Arquitecturas limpias, despliegue cloud y foco en la mantenibilidad.
+          Casos de estudio reales enfocados en desacoplamiento de dominio,
+          integridad transaccional y despliegue automatizado.
         </p>
-      </div>
+      </FadeIn>
 
-      {/* Project rows */}
-      {projects.map((project, idx) => (
-        <ProjectRow key={project.id} project={project} index={idx} />
-      ))}
+      <div className={styles.projectsList}>
+        {projects.map((project, idx) => (
+          <FadeIn key={project.id} delayMs={idx * 60}>
+            <ProjectRow project={project} index={idx} />
+          </FadeIn>
+        ))}
+      </div>
     </section>
   );
 }
 
-type Project = (typeof projects)[0];
-
-function ProjectRow({ project, index }: { project: Project; index: number }) {
+function ProjectRow({
+  project,
+  index,
+}: {
+  project: ProjectData;
+  index: number;
+}) {
   const isEven = index % 2 === 0;
 
   return (
-    <div className={`project-row ${styles.projectRow}`}>
-      {/* Structural contrast edge */}
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: "1px",
-          background: "linear-gradient(90deg, transparent, rgba(206,189,255,0.05), transparent)",
-        }}
-      />
-
+    <article className={styles.projectRow}>
       <div
         className={`${styles.projectContainer} ${
           isEven ? styles.projectContainerEven : styles.projectContainerOdd
         }`}
-        style={{ width: "100%" }}
       >
-        {/* Image — links to detail page */}
         <Link
           href={`/proyectos/${project.id}`}
-          aria-label={`Ver detalles del proyecto ${project.title}`}
-          className={`${styles.imageContainer} ${
+          aria-label={`Explorar caso de estudio ${project.title}`}
+          className={`${styles.viewportFrame} ${
             isEven ? styles.imageContainerEven : styles.imageContainerOdd
           }`}
-          style={{
-            borderColor: `${project.accent}20`,
-            borderRadius: "12px",
-            transition: "all 0.35s cubic-bezier(0.4,0,0.2,1)",
-            position: "relative",
-            overflow: "hidden",
-          }}
         >
-          {/* Main Image */}
-          <div style={{ position: "relative", width: "100%", height: "100%" }}>
+          <div className={styles.frameChrome} aria-hidden="true">
+            <div className={styles.chromeDots}>
+              <span className={styles.chromeDot} />
+              <span className={styles.chromeDot} />
+              <span className={styles.chromeDot} />
+            </div>
+            <span className={styles.archBadge} style={{ color: project.accent }}>
+              {project.architectureLabel}
+            </span>
+          </div>
+
+          <div
+            className={styles.imageStage}
+            style={{ backgroundColor: project.bgColor ?? "#07070a" }}
+          >
             <Image
               src={project.image}
-              alt={`Captura del proyecto ${project.title}`}
+              alt={`Vista principal del proyecto ${project.title}`}
               fill
-              sizes="(max-width: 900px) 100vw, 90vw"
-              loading="lazy"
-              style={{ 
-                objectFit: project.fit || "cover",
-                backgroundColor: project.bgColor || "transparent",
-              }}
+              sizes="(max-width: 900px) 100vw, 620px"
+              style={{ objectFit: project.fit ?? "cover" }}
             />
-          </div>
-          {/* "Ver detalle" label */}
-          <div
-            className={styles.detailLabel}
-            style={{ background: project.accent }}
-          >
-            Ver detalle →
+            <div className={styles.imageScrim} aria-hidden="true" />
           </div>
         </Link>
 
-        {/* Text content */}
         <div
-          className={`${styles.textContent} ${
-            isEven ? styles.textContentEven : styles.textContentOdd
-          }`}
+          className={isEven ? styles.textContentEven : styles.textContentOdd}
         >
-          {/* Year */}
-          <div className={styles.projectYear}>{project.year}</div>
+          <div className={styles.projectMetaRow}>
+            <span className={styles.projectYear}>{project.year}</span>
+          </div>
 
-          {/* Title */}
           <h3 className={styles.projectTitle}>{project.title}</h3>
-
-          {/* Subtitle */}
-          <p className={styles.projectSubtitle} style={{ color: project.accent }}>
+          <p
+            className={styles.projectSubtitle}
+            style={{ color: project.accent }}
+          >
             {project.subtitle}
           </p>
 
-          {/* Short description */}
           <p className={styles.projectDescription}>{project.shortDesc}</p>
 
-          {/* Tags */}
+          <div className={styles.metricsStrip}>
+            {project.metrics.map((metric) => (
+              <div key={metric.label} className={styles.metricCell}>
+                <div
+                  className={styles.metricValue}
+                  style={{ color: project.accent }}
+                >
+                  {metric.value}
+                </div>
+                <div className={styles.metricLabel}>{metric.label}</div>
+              </div>
+            ))}
+          </div>
+
           <div className={styles.tagsList}>
             {project.tags.map((tag) => (
               <span
                 key={tag}
                 className={styles.tag}
                 style={{
-                  background: `${project.accent}10`,
+                  background: `${project.accent}12`,
                   color: project.accent,
-                  borderColor: `${project.accent}25`,
+                  borderColor: `${project.accent}28`,
                 }}
               >
                 {tag}
@@ -143,29 +126,18 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             ))}
           </div>
 
-          {/* CTA */}
           <Link
             href={`/proyectos/${project.id}`}
+            className={styles.ctaLink}
             style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              fontFamily: "var(--font-mono)",
-              fontSize: "0.8rem",
-              fontWeight: 500,
               color: project.accent,
-              textDecoration: "none",
-              borderBottom: `1px solid ${project.accent}40`,
-              paddingBottom: "2px",
-              transition: "all 0.2s",
-              letterSpacing: "0.02em",
-              marginTop: "1.75rem",
+              borderBottomColor: `${project.accent}50`,
             }}
           >
-            Ver detalle completo <span style={{ transition: "all 0.2s" }}>→</span>
+            Explorar caso de estudio <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

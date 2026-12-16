@@ -1,6 +1,5 @@
-"use client";
-
-import { useObserverAnimation } from "@/hooks/useObserverAnimation";
+import FadeIn from "@/components/FadeIn";
+import CopyEmailButton from "@/components/CopyEmailButton";
 import styles from "./Contact.module.css";
 
 const contactLinks = [
@@ -8,96 +7,126 @@ const contactLinks = [
     label: "Email",
     value: "yionjaime@gmail.com",
     href: "mailto:yionjaime@gmail.com",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-    ),
-    accent: "#a78bfa",
-    description: "Escríbeme directamente",
+    description: "Contacto directo para proyectos y vacantes",
     ariaLabel: "Enviar email a Arturo Yion",
+    icon: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+        <polyline points="22,6 12,13 2,6" />
+      </svg>
+    ),
   },
   {
     label: "LinkedIn",
     value: "linkedin.com/in/arturo-yion",
-    href: "https://linkedin.com/in/arturo-yion",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-    ),
-    accent: "#a78bfa",
-    description: "Perfil profesional",
-    mono: true,
+    href: "https://www.linkedin.com/in/arturo-yion",
+    description: "Trayectoria profesional y experiencia",
     ariaLabel: "Visitar perfil de LinkedIn",
+    icon: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+        <rect x="2" y="9" width="4" height="12" />
+        <circle cx="4" cy="4" r="2" />
+      </svg>
+    ),
   },
   {
     label: "GitHub",
     value: "github.com/ArturoYJ",
     href: "https://github.com/ArturoYJ",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-    ),
-    accent: "#a78bfa",
-    description: "Código y proyectos",
+    description: "Repositorios, arquitectura y pruebas",
     ariaLabel: "Visitar perfil de GitHub",
+    icon: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+      </svg>
+    ),
   },
-];
+] as const;
 
 export default function Contact() {
-  const sectionRef = useObserverAnimation({
-    selector: ".contact-heading, .contact-card",
-    duration: 450,
-    staggerDelay: 100,
-    threshold: 0.2,
-  });
-
   return (
-    <section
-      id="contacto"
-      ref={sectionRef}
-      className={styles.contactSection}
-    >
+    <section id="contacto" className={styles.contactSection}>
       <div className={styles.container}>
-        <div className="section-label">
-          <span className="accent-line" />
-          Contacto
-        </div>
-
-        <div className={`contact-heading ${styles.contactHeading}`}>
-          <h2 className={styles.sectionTitle}>
-            ¿Trabajamos juntos?
-          </h2>
+        <FadeIn className={styles.contactHeading}>
+          <div className="section-label">
+            <span className="accent-line" aria-hidden="true" />
+            Contacto
+          </div>
+          <h2 className={styles.sectionTitle}>¿Trabajamos juntos?</h2>
           <p className={styles.sectionDescription}>
-            Disponible para proyectos freelance, colaboraciones y oportunidades
-            laborales. No dudes en escribirme.
+            Disponible para proyectos de ingeniería de software, posiciones
+            Full-Stack / Backend y colaboraciones técnicas.
           </p>
-        </div>
+          <div className={styles.actionsRow}>
+            <CopyEmailButton email="yionjaime@gmail.com" />
+          </div>
+        </FadeIn>
 
         <div className={styles.cardsGrid}>
-          {contactLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target={link.href.startsWith("mailto") ? undefined : "_blank"}
-              rel="noopener noreferrer"
-              aria-label={link.ariaLabel}
-              className={`contact-card ${styles.contactCard}`}
-            >
-              <div className={styles.cardHeader}>
-                <span className={styles.cardLabel}>{link.label}</span>
-                <span className={styles.cardIcon}>{link.icon}</span>
-              </div>
-              <p className={`${styles.cardValue} ${!link.mono ? styles.cardValueNormal : ""}`}>
-                {link.value}
-              </p>
-              <p className={styles.cardDescription}>{link.description}</p>
-            </a>
+          {contactLinks.map((link, idx) => (
+            <FadeIn key={link.label} delayMs={idx * 80}>
+              <a
+                href={link.href}
+                target={link.href.startsWith("mailto") ? undefined : "_blank"}
+                rel={
+                  link.href.startsWith("mailto")
+                    ? undefined
+                    : "noopener noreferrer"
+                }
+                aria-label={link.ariaLabel}
+                className={styles.contactCard}
+              >
+                <div className={styles.cardHeader}>
+                  <span className={styles.cardLabel}>{link.label}</span>
+                  <span className={styles.cardIcon}>{link.icon}</span>
+                </div>
+                <p className={styles.cardValue}>{link.value}</p>
+                <p className={styles.cardDescription}>{link.description}</p>
+              </a>
+            </FadeIn>
           ))}
         </div>
 
-        {/* Footer line */}
-        <div className={styles.footer}>
+        <footer className={styles.footer}>
           <p className={styles.footerText}>
-            2026 <span className={styles.footerAccent}>Arturo Yion Jaime</span> · Construido con Next.js · Tuxtla Gutiérrez, MX
+            2026 <span className={styles.footerAccent}>Arturo Yion Jaime</span>{" "}
+            · Construido con Next.js 16 · Tuxtla Gutiérrez, MX
           </p>
-        </div>
+        </footer>
       </div>
     </section>
   );

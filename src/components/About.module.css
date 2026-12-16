@@ -1,36 +1,29 @@
 /* About Section Styles */
 
 .aboutSection {
-  padding: 7rem 2rem;
+  padding: var(--section-padding-vertical) var(--section-padding-horizontal);
   position: relative;
   z-index: 2;
-  scroll-snap-align: start;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .container {
-  max-width: 1100px;
+  max-width: var(--container-max);
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 5rem;
+  gap: 4.5rem;
   align-items: start;
-}
-
-/* Left Column - Bio */
-.aboutCol {
-  opacity: 0;
 }
 
 .sectionTitle {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-size: clamp(1.85rem, 3.5vw, 2.6rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 1.08;
   margin-bottom: 1.5rem;
+  color: var(--text-primary);
 }
 
 .accent {
@@ -40,7 +33,7 @@
 .bioParagraph {
   color: var(--text-secondary);
   line-height: 1.75;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   margin-bottom: 1.25rem;
 }
 
@@ -49,40 +42,43 @@
   font-weight: 500;
 }
 
-/* Right Column - Cards */
 .rightColumn {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
-/* Education Card */
 .educationCard {
   background: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  padding: 1.75rem;
-  transition: all 0.4s var(--transition-base);
+  padding: 1.65rem;
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base);
 }
 
 .educationCard:hover {
   background: var(--bg-elevated);
+  border-color: var(--border-hover);
 }
 
 .cardLabel {
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 
 .universityName {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  color: var(--text-primary);
   margin-bottom: 4px;
 }
 
 .degreeName {
   color: var(--text-secondary);
-  font-size: 0.85rem;
-  margin-bottom: 4px;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
 }
 
 .period {
@@ -100,15 +96,24 @@
 
 .areaTag {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-card);
   background: rgba(167, 139, 250, 0.08);
-  color: var(--accent-primary);
-  border: 1px solid rgba(167, 139, 250, 0.15);
+  color: var(--primary);
+  border: 1px solid rgba(167, 139, 250, 0.18);
 }
 
-/* Info Cards Row */
+.certBadge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  border-radius: var(--radius-card);
+  background: rgba(245, 158, 11, 0.1);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.28);
+}
+
 .infoCardsRow {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -120,7 +125,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   padding: 1.25rem;
-  transition: border-color 0.3s;
+  transition: border-color 0.3s ease;
 }
 
 .infoCard:hover {
@@ -129,62 +134,46 @@
 
 .infoCardLabel {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-
-.locationPrimary {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.locationSecondary {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-}
-
-.languagesLabel {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-bottom: 8px;
 }
 
-.languageItem {
-  font-size: 0.83rem;
+.locationPrimary {
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-primary);
 }
 
-.languageNative {
-  color: var(--accent-primary);
+.locationSecondary {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.languageItem {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 2px;
 }
 
 .languageLevel {
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .aboutSection {
-    padding: 4rem 1.5rem;
-    min-height: auto;
-  }
-
+@media (max-width: 820px) {
   .container {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.75rem;
   }
+}
 
-  .card {
-    padding: 1.5rem;
+@media (max-width: 480px) {
+  .infoCardsRow {
+    grid-template-columns: 1fr;
   }
 }
