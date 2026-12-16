@@ -84,7 +84,11 @@ export const projects: readonly ProjectData[] = [
     year: "Ago. 2026",
     accent: "#f59e0b",
     image: "/savia/architecture.svg",
-    images: ["/savia/architecture.svg", "/savia/order-engine.svg"],
+    images: [
+      "/savia/architecture.svg",
+      "/savia/order-engine.svg",
+      "/savia/dashboard-bento.svg",
+    ],
     metrics: [
       { value: "ACID", label: "Transacciones pg" },
       { value: "0 ORM", label: "SQL parametrizado" },
@@ -128,7 +132,7 @@ export const projects: readonly ProjectData[] = [
     year: "Nov. – Dic. 2025",
     accent: "#34d399",
     image: "/hugin/architecture.svg",
-    images: ["/hugin/architecture.svg", "/hugin/huginmunin.webp"],
+    images: ["/hugin/architecture.svg", "/hugin/modules-ui.svg"],
     metrics: [
       { value: "+200", label: "Especies gestionadas" },
       { value: "Segundos", label: "Generación de reportes" },
@@ -213,13 +217,7 @@ export const projects: readonly ProjectData[] = [
     year: "Nov. 2025",
     accent: "#60a5fa",
     image: "/pillup/architecture.svg",
-    images: [
-      "/pillup/architecture.svg",
-      "/pillup/vistade3/bienvenida1.webp",
-      "/pillup/vistade3/procesoMedicamentos.webp",
-      "/pillup/vistade2/medicamentos.webp",
-      "/pillup/vistade2/verContacto.webp",
-    ],
+    images: ["/pillup/architecture.svg", "/pillup/mobile-screens.svg"],
     metrics: [
       { value: "MVVM", label: "Patrón estricto" },
       { value: "Compose", label: "UI declarativa" },
@@ -249,7 +247,7 @@ export const projects: readonly ProjectData[] = [
       "Sincronización en tiempo real de medicamentos y contactos de emergencia en Firebase.",
       "Arquitectura limpia preparada para incorporar notificaciones locales y nuevos módulos clínicos.",
     ],
-    fit: "contain",
+    fit: "cover",
     aspectRatio: "16 / 9",
     bgColor: "#07070a",
   },

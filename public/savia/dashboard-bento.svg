@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#07070a"/>
+  <defs>
+    <pattern id="grid-sv" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="rgba(245,158,11,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#grid-sv)"/>
+
+  <text x="90" y="85" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="15" letter-spacing="3">SAVIA // ADMIN BENTO DASHBOARD &amp; MANDADO FIJO</text>
+  <text x="90" y="130" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="700">Operación Logística de Entregas Programadas</text>
+
+  <!-- Bento Row 1 -->
+  <rect x="90" y="175" width="450" height="190" rx="6" fill="#0d0d13" stroke="rgba(245,158,11,0.35)"/>
+  <text x="125" y="220" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">VENTA PROYECTADA DEL DÍA</text>
+  <text x="125" y="280" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="46" font-weight="700">$18,420 MXN</text>
+  <text x="125" y="325" fill="#34d399" font-family="Inter, sans-serif" font-size="15">Sincronizado vía withTransaction()</text>
+
+  <rect x="575" y="175" width="450" height="190" rx="6" fill="#0d0d13" stroke="rgba(255,255,255,0.08)"/>
+  <text x="610" y="220" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">PLANTILLAS ACTIVAS (MANDADO FIJO)</text>
+  <text x="610" y="280" fill="#ece9f0" font-family="JetBrains Mono, monospace" font-size="46" font-weight="700">42</text>
+  <text x="610" y="325" fill="#cfc8da" font-family="Inter, sans-serif" font-size="15">Ciclos Martes / Viernes verificados</text>
+
+  <rect x="1060" y="175" width="450" height="190" rx="6" fill="#0d0d13" stroke="rgba(255,255,255,0.08)"/>
+  <text x="1095" y="220" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">PRUEBAS PLAYWRIGHT E2E</text>
+  <text x="1095" y="280" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="42" font-weight="700">100% PASS</text>
+  <text x="1095" y="325" fill="#cfc8da" font-family="Inter, sans-serif" font-size="15">Auth, Suscripciones y Checkout</text>
+
+  <!-- Bento Row 2: Route Fulfillment Board -->
+  <rect x="90" y="400" width="1420" height="420" rx="6" fill="#0d0d13" stroke="rgba(255,255,255,0.08)"/>
+  <text x="125" y="450" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="600">Estado de Pedidos Materializados (Tiempo Real)</text>
+  <line x1="125" y1="478" x2="1475" y2="478" stroke="rgba(255,255,255,0.08)"/>
+
+  <!-- Columns -->
+  <rect x="125" y="505" width="420" height="280" rx="6" fill="#13131b" stroke="rgba(245,158,11,0.22)"/>
+  <text x="150" y="545" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="14">PENDIENTE (12)</text>
+  <rect x="150" y="570" width="370" height="82" rx="4" fill="#1a1a24"/>
+  <text x="170" y="602" fill="#ece9f0" font-family="Inter, sans-serif" font-size="15" font-weight="600">Orden #1048 · Canasta Orgánica</text>
+  <text x="170" y="630" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">Huevo criollo + Tomate + Aguacate</text>
+  <rect x="150" y="670" width="370" height="82" rx="4" fill="#1a1a24"/>
+  <text x="170" y="702" fill="#ece9f0" font-family="Inter, sans-serif" font-size="15" font-weight="600">Orden #1049 · Mandado Semanal</text>
+  <text x="170" y="730" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">Generada automáticamente (idempotente)</text>
+
+  <rect x="590" y="505" width="420" height="280" rx="6" fill="#13131b" stroke="rgba(56,189,248,0.25)"/>
+  <text x="615" y="545" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="14">EN RUTA (8)</text>
+  <rect x="615" y="570" width="370" height="82" rx="4" fill="#1a1a24"/>
+  <text x="635" y="602" fill="#ece9f0" font-family="Inter, sans-serif" font-size="15" font-weight="600">Orden #1041 · Zona Poniente</text>
+  <text x="635" y="630" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">Reparto programado Martes 09:00</text>
+
+  <rect x="1055" y="505" width="420" height="280" rx="6" fill="#13131b" stroke="rgba(52,211,153,0.25)"/>
+  <text x="1080" y="545" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="14">ENTREGADO (22)</text>
+  <rect x="1080" y="570" width="370" height="82" rx="4" fill="#1a1a24"/>
+  <text x="1100" y="602" fill="#ece9f0" font-family="Inter, sans-serif" font-size="15" font-weight="600">Orden #1035 · Suscripción Activa</text>
+  <text x="1100" y="630" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="13">COMMIT · Stock actualizado en PG</text>
+</svg>

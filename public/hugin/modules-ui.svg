@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#07070a"/>
+  <defs>
+    <pattern id="grid-hm" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="rgba(52,211,153,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#grid-hm)"/>
+
+  <text x="90" y="85" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="15" letter-spacing="3">HUGIN &amp; MUNIN // ANGULAR SPA MODULES (ZOOMAT)</text>
+  <text x="90" y="130" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="700">Módulos Protegidos por authGuard y Endpoints Ktor</text>
+
+  <!-- App Shell Frame -->
+  <rect x="90" y="175" width="1420" height="645" rx="8" fill="#0b0b10" stroke="rgba(52,211,153,0.28)" stroke-width="1.5"/>
+
+  <!-- Sidebar -->
+  <rect x="90" y="175" width="270" height="645" rx="8" fill="#0e0e14"/>
+  <line x1="360" y1="175" x2="360" y2="820" stroke="rgba(255,255,255,0.07)"/>
+  <text x="125" y="230" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">ZOOMAT // APP</text>
+
+  <rect x="115" y="265" width="220" height="44" rx="4" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.35)"/>
+  <text x="135" y="293" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="14">/app/dashboard</text>
+
+  <rect x="115" y="325" width="220" height="44" rx="4" fill="#121219" stroke="rgba(255,255,255,0.06)"/>
+  <text x="135" y="353" fill="#cfc8da" font-family="JetBrains Mono, monospace" font-size="14">/app/animals</text>
+
+  <rect x="115" y="385" width="220" height="44" rx="4" fill="#121219" stroke="rgba(255,255,255,0.06)"/>
+  <text x="135" y="413" fill="#cfc8da" font-family="JetBrains Mono, monospace" font-size="14">/app/removals</text>
+
+  <rect x="115" y="445" width="220" height="44" rx="4" fill="#121219" stroke="rgba(255,255,255,0.06)"/>
+  <text x="135" y="473" fill="#cfc8da" font-family="JetBrains Mono, monospace" font-size="14">/app/reports</text>
+
+  <rect x="115" y="725" width="220" height="60" rx="4" fill="#121219" stroke="rgba(52,211,153,0.2)"/>
+  <text x="135" y="751" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="12">GUARD ACTIVE</text>
+  <text x="135" y="772" fill="#9e95a8" font-family="Inter, sans-serif" font-size="13">authGuard + Lazy Routes</text>
+
+  <!-- Main Panel KPIs -->
+  <rect x="395" y="210" width="340" height="125" rx="6" fill="#111117" stroke="rgba(255,255,255,0.08)"/>
+  <text x="425" y="248" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">ESPECIES EN CENSO</text>
+  <text x="425" y="300" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="40" font-weight="700">+200</text>
+
+  <rect x="760" y="210" width="340" height="125" rx="6" fill="#111117" stroke="rgba(255,255,255,0.08)"/>
+  <text x="790" y="248" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">GENERACIÓN DE REPORTES</text>
+  <text x="790" y="300" fill="#ece9f0" font-family="JetBrains Mono, monospace" font-size="34" font-weight="700">&lt; 2.0 seg</text>
+
+  <rect x="1125" y="210" width="350" height="125" rx="6" fill="#111117" stroke="rgba(255,255,255,0.08)"/>
+  <text x="1155" y="248" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">API HEXAGONAL</text>
+  <text x="1155" y="300" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">Kotlin / Ktor</text>
+
+  <!-- Census Table Wireframe -->
+  <rect x="395" y="365" width="1080" height="420" rx="6" fill="#101016" stroke="rgba(255,255,255,0.08)"/>
+  <text x="425" y="410" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="600">Registro Centralizado de Especímenes (PostgreSQL)</text>
+  <line x1="425" y1="435" x2="1445" y2="435" stroke="rgba(255,255,255,0.08)"/>
+
+  <!-- Table Header -->
+  <text x="425" y="470" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">ID_EJEMPLAR</text>
+  <text x="610" y="470" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">ESPECIE / TAXONOMÍA</text>
+  <text x="980" y="470" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">ÁREA ZOOMAT</text>
+  <text x="1250" y="470" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">ESTADO</text>
+
+  <!-- Rows -->
+  <rect x="420" y="495" width="1030" height="58" rx="4" fill="#15151d"/>
+  <text x="435" y="530" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="14">ZMT-0142</text>
+  <text x="610" y="530" fill="#ece9f0" font-family="Inter, sans-serif" font-size="15">Ara macao (Guacamaya Roja)</text>
+  <text x="980" y="530" fill="#cfc8da" font-family="Inter, sans-serif" font-size="15">Aviario Sur</text>
+  <text x="1250" y="530" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="13">VERIFICADO</text>
+
+  <rect x="420" y="568" width="1030" height="58" rx="4" fill="#15151d"/>
+  <text x="435" y="603" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="14">ZMT-0089</text>
+  <text x="610" y="603" fill="#ece9f0" font-family="Inter, sans-serif" font-size="15">Tapirus bairdii (Tapir Centroamericano)</text>
+  <text x="980" y="603" fill="#cfc8da" font-family="Inter, sans-serif" font-size="15">Reserva Bosque</text>
+  <text x="1250" y="603" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="13">VERIFICADO</text>
+
+  <rect x="420" y="641" width="1030" height="58" rx="4" fill="#15151d"/>
+  <text x="435" y="676" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="14">ZMT-0204</text>
+  <text x="610" y="676" fill="#ece9f0" font-family="Inter, sans-serif" font-size="15">Pharomachrus mocinno (Quetzal)</text>
+  <text x="980" y="676" fill="#cfc8da" font-family="Inter, sans-serif" font-size="15">Niebla Alta</text>
+  <text x="1250" y="676" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="13">REVISIÓN CLÍNICA</text>
+
+  <text x="425" y="752" fill="#6e6778" font-family="JetBrains Mono, monospace" font-size="13">GET /api/v1/animals · POST /api/v1/removals · GET /api/v1/reports/census</text>
+</svg>
