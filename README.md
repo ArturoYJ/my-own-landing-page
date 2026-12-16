@@ -1,118 +1,57 @@
-# Arturo Yion Jaime — Professional Engineering Portfolio
+# Arturo Yion Jaime — Software Engineering Portfolio
 
+[![Live Site](https://img.shields.io/badge/Live-arturoyion.com-a78bfa?style=for-the-badge)](https://arturoyion.com)
 [![Next.js 16](https://img.shields.io/badge/Next.js%2016-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org)
 [![React 19](https://img.shields.io/badge/React%2019-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
 [![TypeScript 5](https://img.shields.io/badge/TypeScript%205-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![CSS Modules](https://img.shields.io/badge/CSS%20Modules-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![Vercel Deploy](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com)
 
-A high-performance, responsive personal portfolio and engineering showcase built by **Arturo Yion Jaime** (Full-Stack & Mobile Software Engineer). Built from the ground up using **Next.js 16 (App Router)**, **React 19**, and strict **TypeScript**, this portfolio highlights systems architectures ranging from Service-Oriented Architecture (SOA) backends to Hexagonal REST APIs and MVVM native Android applications.
+Personal engineering portfolio and case-study showcase for **Arturo Yion Jaime** (Full-Stack & Software Engineer), live at **[https://arturoyion.com](https://arturoyion.com)**. Built with **Next.js 16 (App Router)**, **React 19 (React Compiler enabled)**, and strict **TypeScript**.
 
 ---
 
-## 🏛️ Engineering Philosophy & Architectural Guardrails
+## Engineering Architecture & Performance
 
-This codebase reflects a disciplined approach to modern software engineering:
-
-- **Strict Type Safety & Zero Ambiguity:** Completely typed with TypeScript (`noEmit` validated). No usage of `any`.
-- **Next.js 16 App Router Conventions:** Fully compliant with Next.js 16 breaking changes, including asynchronous route parameter resolution (`await params` in dynamic routes and metadata generation).
-- **CSS Custom Properties & Zero-Runtime Styling:** All design tokens (colors, typography, spacing, elevations) are centrally managed in `src/app/globals.css` using native CSS variables and scoped via **CSS Modules**—eliminating runtime CSS-in-JS overhead and improving Core Web Vitals (CWV).
-- **Clean Architecture & Cohesion:** Strict separation of static domain content (`src/data`), UI presentation (`src/components`), and interactive behavior (`src/hooks`). Zero dead code or unreferenced legacy tokens.
+- **React Server Components (RSC) First:** Sections (`Experience`, `Projects`, `Stack`, `About`, `Contact`) render as pure Server Components. Client JavaScript is isolated to interactive boundaries (`Nav`, `Hero`, `FrameBackground`, `FadeIn`, `ProjectCarousel`, `CopyEmailButton`).
+- **Zero-Dependency Compositor Motion:** Removed `animejs` in favor of native CSS `@keyframes` and `IntersectionObserver`-driven `data-reveal-state` transitions on `opacity` and `transform`, preserving SSR Largest Contentful Paint (LCP) visibility and `prefers-reduced-motion` accessibility.
+- **Strict Type Safety:** Zero `any` usage across `src/`, validated by TypeScript `noEmit` and ESLint 9 with React Compiler rules.
+- **Optimized Media Pipeline:** Landscape `960x540` dual-codec background video (`WebM` VP9 + `MP4` H.264 + `WebP` poster), `800x800` `WebP` portrait, and inline `16:9` technical architecture SVGs (`3.1 MB` total `public/` footprint).
+- **Technical SEO & Metadata:** Configured `metadataBase` (`https://arturoyion.com`), dynamic `opengraph-image.tsx` (`next/og`), `sitemap.ts`, `robots.ts`, and `Person` JSON-LD structured data.
 
 ---
 
-## 🚀 Featured Engineering Projects
+## Featured Engineering Projects
 
-| Project | Role / Domain | Architecture & Tech Stack | Key Results |
+| Project | Domain | Architecture & Stack | Key Outcomes |
 | :--- | :--- | :--- | :--- |
-| **[GlamStock](https://github.com/ArturoYJ/GlamStock)** | Retail & Cosmetics Inventory System for SMEs | **SOA**, Express.js, PostgreSQL, Docker, AWS, Zod, TypeScript | Evolved from a monolith to SOA; normalized PostgreSQL schema (+1,500 records); reduced integration errors by 70% with Zod validation. |
-| **[Hugin Munin](https://github.com/ArturoYJ/hugin_munin_ng)** | ZOOMAT Wildlife Conservation Management | **Hexagonal Architecture**, Kotlin, Ktor, Angular, PostgreSQL | Desegregated records for +200 protected species at Chiapas Zoo; decoupled domain logic from Ktor API; cut report generation from days to seconds. |
-| **[PillUp](https://github.com/ArturoYJ/PillUp)** | Native Android Healthcare & Med Tracker | **Strict MVVM**, Kotlin, Jetpack Compose, ViewModel, LiveData, Firebase | Full configuration-change persistence; modern declarative UI with Jetpack Compose; real-time synchronization with Firebase Cloud. |
+| **[GlamStock](https://github.com/ArturoYJ/GlamStock)** | SME Inventory System | **SOA**, Next.js, Express.js, PostgreSQL, Docker, AWS, Zod | Migrated monolith to SOA; normalized 7-entity PostgreSQL schema (+1,500 SKUs); reduced integration errors by 70%. |
+| **[SAVIA](https://github.com/ArturoYJ/FreshMarket)** | Recurrent Local Supply | **Hexagonal Architecture**, Next.js 16, Raw `pg` SQL, Zod, JWT `HttpOnly`, Playwright | Zero-ORM parameterized SQL with transactional `withTransaction` idempotent order generator and E2E verification. |
+| **[Hugin & Munin](https://github.com/ArturoYJ/hugin_munin_ng)** | ZOOMAT Wildlife Management | **Hexagonal Architecture**, Kotlin, Ktor, Angular, PostgreSQL | Centralized +200 protected species records; decoupled domain logic from Ktor API; cut report generation to seconds. |
+| **[EnlaceSeguro](https://github.com/ArturoYJ/Enlace-Seguro)** | Suspicious Link Sandbox | **Async Worker Queue**, Node.js, Expo, Headless Chromium, MongoDB, Docker | Decoupled mobile submission from headless Chromium detonation via background workers and CodeQL static checks. |
+| **[PillUp](https://github.com/ArturoYJ/PillUp)** | Native Android Health App | **Strict MVVM**, Kotlin, Jetpack Compose, ViewModel, LiveData, Firebase | Configuration-change state survival with ViewModel/LiveData and real-time Firebase synchronization. |
 
 ---
 
-## 📂 Project Structure
-
-```text
-arturoyj-cv/
-├── public/                 # Static media assets, project showcases, and profile visuals
-├── src/
-│   ├── app/                # Next.js 16 App Router
-│   │   ├── favicon.ico
-│   │   ├── globals.css     # Canonical design tokens & CSS Custom Properties
-│   │   ├── layout.tsx      # Root application shell & metadata
-│   │   ├── page.tsx        # Landing page entry point
-│   │   └── proyectos/[id]/ # Dynamic project case-study route (async params)
-│   ├── components/         # Scoped, reusable UI components with CSS Modules
-│   │   ├── Hero.tsx
-│   │   ├── Nav.tsx
-│   │   ├── Projects.tsx
-│   │   ├── Stack.tsx
-│   │   ├── About.tsx
-│   │   ├── Contact.tsx
-│   │   └── ...
-│   ├── data/               # Strongly-typed static content and portfolio datasets
-│   │   └── projects.ts
-│   └── hooks/              # Custom React hooks (e.g., Intersection Observer animations)
-│       └── useObserverAnimation.ts
-├── .gitignore              # Hardened git ignore rules (excludes local AI & IDE state)
-├── package.json            # Deterministic dependency definitions
-└── tsconfig.json           # TypeScript 5 strict compiler configuration
-```
-
----
-
-## 🛠️ Getting Started
-
-### Prerequisites
-- **Node.js**: `v20.x` or higher (ARM64 / Apple Silicon optimized)
-- **npm**: `v10.x` or higher
-
-### Local Development Setup
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/ArturoYJ/my-own-landing-page.git
-   cd my-own-landing-page
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm ci
-   ```
-   *(We use `npm ci` to guarantee deterministic builds from `package-lock.json`)*.
-
-3. **Run the local development server:**
-   ```bash
-   npm run dev
-   ```
-
-4. **Open in your browser:**
-   Navigate to [http://localhost:3000](http://localhost:3000) to inspect the application.
-
----
-
-## 🧪 Verification & Quality Assurance
-
-All commits must pass rigorous linting and compile-time type checking:
+## Local Development & Verification
 
 ```bash
-# Run ESLint across all Next.js pages and components
-npm run lint
+npm ci
+npm run dev
+```
 
-# Validate TypeScript type consistency across the entire project
+Run quality checks before committing:
+
+```bash
+npm run lint
 npx tsc --noEmit
+npm run build
 ```
 
 ---
 
-## 📬 Contact & Connect
+## Contact
 
-- **Author**: Arturo Yion Jaime
-- **GitHub**: [@ArturoYJ](https://github.com/ArturoYJ)
-- **Email**: [arturoyj@gmail.com](mailto:arturoyj@gmail.com)
-- **LinkedIn**: [Arturo Yion Jaime](https://www.linkedin.com/in/arturoyj)
-
----
-
-*Designed and engineered with attention to architectural clean boundaries, performance optimization, and typographic excellence.*
+- **Website:** [https://arturoyion.com](https://arturoyion.com)
+- **GitHub:** [@ArturoYJ](https://github.com/ArturoYJ)
+- **LinkedIn:** [linkedin.com/in/arturo-yion](https://www.linkedin.com/in/arturo-yion)
+- **Email:** [yionjaime@gmail.com](mailto:yionjaime@gmail.com)
