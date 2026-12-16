@@ -1,50 +1,73 @@
-// src/components/FadeIn.tsx
 "use client";
 
-import { useObserverAnimation } from "@/hooks/useObserverAnimation";
-import { ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 interface FadeInProps {
   children: ReactNode;
-  selector: string;
-  animations?: {
-    opacity?: [number, number];
-    translateY?: [number, number];
-    translateX?: [number, number];
-    scale?: [number, number];
-    filter?: [string, string];
-  };
-  duration?: number;
-  staggerDelay?: number;
+  delayMs?: number;
   threshold?: number;
   className?: string;
 }
 
 /**
- * COMPONENTE DE FRONTERA (Client Boundary)
- * Este componente aísla la necesidad de JavaScript en el cliente.
- * El 'children' que recibe puede ser un Server Component puro, 
- * evitando enviar JS innecesario para renderizar texto o estructura.
+ * Progressive-enhancement scroll reveal boundary.
+ * Content remains visible by default during SSR and under reduced-motion preferences;
+ * off-screen elements are marked pending on mount and revealed on the compositor thread.
  */
 export default function FadeIn({
   children,
-  selector,
-  animations,
-  duration = 800,
-  staggerDelay = 200,
-  threshold = 0.15,
+  delayMs = 0,
+  threshold = 0.12,
   className = "",
 }: FadeInProps) {
-  const sectionRef = useObserverAnimation({
-    selector,
-    animations,
-    duration,
-    staggerDelay,
-    threshold,
-  });
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const rect = el.getBoundingClientRect();
+    const isAlreadyInView = rect.top < window.innerHeight * 0.92;
+    if (isAlreadyInView) {
+      el.dataset.revealState = "visible";
+      return;
+    }
+
+    el.dataset.revealState = "pending";
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            el.dataset.revealState = "visible";
+            observer.unobserve(el);
+          }
+        }
+      },
+      { threshold, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [threshold]);
+
+  const style =
+    delayMs > 0
+      ? ({ "--reveal-delay": `${delayMs}ms` } as CSSProperties)
+      : undefined;
 
   return (
-    <div ref={sectionRef as React.RefObject<HTMLDivElement>} className={className}>
+    <div
+      ref={containerRef}
+      data-reveal="true"
+      className={className}
+      style={style}
+    >
       {children}
     </div>
   );
