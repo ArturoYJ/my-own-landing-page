@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#07070a"/>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="rgba(96,165,250,0.06)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <text x="90" y="95" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="3">PILLUP // ANDROID STRICT MVVM ARCHITECTURE</text>
+  <text x="90" y="145" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="38" font-weight="700">Gestión de Medicamentos con Persistencia de Estado</text>
+
+  <!-- View -->
+  <rect x="90" y="250" width="320" height="360" rx="6" fill="#0d0d12" stroke="rgba(96,165,250,0.35)"/>
+  <text x="120" y="295" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="14">01 // DECLARATIVE UI</text>
+  <text x="120" y="340" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="700">Jetpack Compose</text>
+  <text x="120" y="388" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Pantallas reactivas en Kotlin</text>
+  <text x="120" y="422" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Cero lógica de negocio en UI</text>
+  <text x="120" y="456" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Recordatorios y dosis diarias</text>
+  <rect x="120" y="520" width="250" height="48" rx="4" fill="#14141c" stroke="rgba(96,165,250,0.25)"/>
+  <text x="142" y="550" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="14">Observes State / LiveData</text>
+
+  <line x1="410" y1="430" x2="490" y2="430" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ViewModel -->
+  <rect x="500" y="225" width="440" height="410" rx="6" fill="#0d0d12" stroke="#60a5fa" stroke-width="2"/>
+  <text x="530" y="270" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="14">02 // LIFECYCLE-AWARE STATE</text>
+  <text x="530" y="315" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700">ViewModel + LiveData</text>
+  <rect x="530" y="350" width="380" height="105" rx="4" fill="rgba(96,165,250,0.08)" stroke="rgba(96,165,250,0.35)"/>
+  <text x="555" y="388" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="15">Configuration-Change Survival</text>
+  <text x="555" y="420" fill="#cfc8da" font-family="Inter, sans-serif" font-size="15">Rotación, cambio de idioma y ciclo de vida</text>
+  <text x="555" y="442" fill="#cfc8da" font-family="Inter, sans-serif" font-size="15">preservados sin recrear llamadas de red.</text>
+  <text x="530" y="510" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Unidirectional Data Flow (UDF)</text>
+  <text x="530" y="545" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Desacoplamiento estricto Activity/UI</text>
+
+  <line x1="940" y1="430" x2="1020" y2="430" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Repository + Firebase -->
+  <rect x="1030" y="250" width="480" height="360" rx="6" fill="#0d0d12" stroke="rgba(96,165,250,0.35)"/>
+  <text x="1060" y="295" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="14">03 // REPOSITORY &amp; CLOUD</text>
+  <text x="1060" y="340" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="700">Firebase Cloud Sync</text>
+  <text x="1060" y="388" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Firebase Authentication (sesión segura)</text>
+  <text x="1060" y="422" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Sincronización en tiempo real</text>
+  <text x="1060" y="456" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Contactos de emergencia y botiquín</text>
+  <rect x="1060" y="520" width="320" height="48" rx="4" fill="#14141c" stroke="rgba(96,165,250,0.25)"/>
+  <text x="1082" y="550" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="14">Kotlin · Android SDK · MVVM</text>
+
+  <text x="90" y="775" fill="#6e6778" font-family="JetBrains Mono, monospace" font-size="15">PillUp Native Android · Kotlin · Jetpack Compose · ViewModel · LiveData · Firebase</text>
+</svg>

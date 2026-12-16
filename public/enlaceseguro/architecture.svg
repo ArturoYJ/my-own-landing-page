@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#07070a"/>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="rgba(56,189,248,0.06)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <text x="90" y="95" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="3">ENLACESEGURO // ASYNC SANDBOX PIPELINE</text>
+  <text x="90" y="145" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="38" font-weight="700">Inspección de Enlaces Sospechosos en Sandbox Aislado</text>
+
+  <!-- Mobile Client -->
+  <rect x="90" y="240" width="290" height="260" rx="6" fill="#0d0d12" stroke="rgba(56,189,248,0.35)"/>
+  <text x="120" y="285" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="14">01 // MOBILE</text>
+  <text x="120" y="325" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">Expo Mobile App</text>
+  <text x="120" y="368" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">Envío de URL e historial</text>
+  <text x="120" y="398" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">de señales observadas</text>
+  <rect x="120" y="435" width="220" height="36" rx="4" fill="#14141c" stroke="rgba(56,189,248,0.25)"/>
+  <text x="136" y="458" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="13">POST /api/v1/analyze</text>
+
+  <line x1="380" y1="370" x2="450" y2="370" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- API -->
+  <rect x="460" y="240" width="300" height="260" rx="6" fill="#0d0d12" stroke="#38bdf8" stroke-width="2"/>
+  <text x="490" y="285" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="14">02 // GATEWAY</text>
+  <text x="490" y="325" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">Node.js REST API</text>
+  <text x="490" y="368" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">Autenticación por tokens</text>
+  <text x="490" y="398" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">y orquestación de cola</text>
+  <rect x="490" y="435" width="240" height="36" rx="4" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.3)"/>
+  <text x="506" y="458" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="13">JWT + Admin Console</text>
+
+  <line x1="760" y1="370" x2="830" y2="370" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Worker -->
+  <rect x="840" y="240" width="300" height="260" rx="6" fill="#0d0d12" stroke="rgba(56,189,248,0.35)"/>
+  <text x="870" y="285" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="14">03 // ASYNC WORKER</text>
+  <text x="870" y="325" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">Analysis Worker</text>
+  <text x="870" y="368" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">Procesamiento desacoplado</text>
+  <text x="870" y="398" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">sin bloquear peticiones HTTP</text>
+  <rect x="870" y="435" width="240" height="36" rx="4" fill="#14141c" stroke="rgba(56,189,248,0.25)"/>
+  <text x="886" y="458" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="13">DOM + Redirect Signals</text>
+
+  <line x1="1140" y1="370" x2="1210" y2="370" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Sandbox -->
+  <rect x="1220" y="240" width="290" height="260" rx="6" fill="#0d0d12" stroke="rgba(56,189,248,0.35)"/>
+  <text x="1250" y="285" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="14">04 // SANDBOX</text>
+  <text x="1250" y="325" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">Chromium Headless</text>
+  <text x="1250" y="368" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">Detonación controlada</text>
+  <text x="1250" y="398" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">y captura visual WebP</text>
+  <rect x="1250" y="435" width="220" height="36" rx="4" fill="#14141c" stroke="rgba(56,189,248,0.25)"/>
+  <text x="1266" y="458" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="13">Playwright / Chrome</text>
+
+  <!-- Persistence & Admin Row -->
+  <rect x="90" y="575" width="670" height="195" rx="6" fill="#0a0a0e" stroke="rgba(255,255,255,0.1)"/>
+  <text x="125" y="625" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="14">PERSISTENCE &amp; CONTAINERS</text>
+  <text x="125" y="668" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">MongoDB + Docker Compose</text>
+  <text x="125" y="712" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">Scripts POSIX de aprovisionamiento (up / configure / migrate / seed-admin)</text>
+
+  <rect x="840" y="575" width="670" height="195" rx="6" fill="#0a0a0e" stroke="rgba(255,255,255,0.1)"/>
+  <text x="875" y="625" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="14">QUALITY &amp; SECURITY</text>
+  <text x="875" y="668" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">CodeQL + Consola Administrativa</text>
+  <text x="875" y="712" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">Análisis estático de seguridad y monitoreo de resultados en red local</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#07070a"/>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="rgba(167,139,250,0.06)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="90" y="95" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="3">GLAMSTOCK // SERVICE-ORIENTED ARCHITECTURE (SOA)</text>
+  <text x="90" y="145" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="38" font-weight="700">Desacoplamiento de Inventario Multi-Sucursal</text>
+
+  <!-- Client Box -->
+  <rect x="90" y="250" width="300" height="240" rx="6" fill="#0d0d12" stroke="rgba(167,139,250,0.35)" stroke-width="1.5"/>
+  <text x="120" y="295" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="14">01 // WEB CLIENT</text>
+  <text x="120" y="335" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="700">Next.js App</text>
+  <text x="120" y="375" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">TypeScript Strict</text>
+  <text x="120" y="405" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">Dashboard &amp; SKU Ops</text>
+  <rect x="120" y="435" width="160" height="30" rx="4" fill="rgba(167,139,250,0.1)" stroke="rgba(167,139,250,0.25)"/>
+  <text x="136" y="455" fill="#cebdff" font-family="JetBrains Mono, monospace" font-size="13">HTTPS / REST JSON</text>
+
+  <!-- Arrow 1 -->
+  <line x1="390" y1="370" x2="480" y2="370" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- API & Zod Gate -->
+  <rect x="490" y="220" width="370" height="300" rx="6" fill="#0d0d12" stroke="#a78bfa" stroke-width="2"/>
+  <text x="520" y="265" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="14">02 // API SERVICE + VALIDATION</text>
+  <text x="520" y="305" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="700">Express.js REST API</text>
+  <rect x="520" y="335" width="310" height="72" rx="4" fill="#14141c" stroke="rgba(206,189,255,0.25)"/>
+  <text x="540" y="365" fill="#cebdff" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">Zod Schema Gate</text>
+  <text x="540" y="392" fill="#9e95a8" font-family="Inter, sans-serif" font-size="14">-70% errores de integración</text>
+  <text x="520" y="445" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">Servicios de Stock, Ventas y Sucursales</text>
+  <text x="520" y="475" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">Despliegue aislado en Docker</text>
+
+  <!-- Arrow 2 -->
+  <line x1="860" y1="370" x2="950" y2="370" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- DB Box -->
+  <rect x="960" y="250" width="330" height="240" rx="6" fill="#0d0d12" stroke="rgba(167,139,250,0.35)" stroke-width="1.5"/>
+  <text x="990" y="295" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="14">03 // DATA LAYER (AWS RDS)</text>
+  <text x="990" y="335" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="700">PostgreSQL</text>
+  <text x="990" y="375" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">Esquema normalizado (7 entidades)</text>
+  <text x="990" y="405" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">+1,500 registros de inventario</text>
+  <rect x="990" y="435" width="210" height="30" rx="4" fill="rgba(167,139,250,0.1)" stroke="rgba(167,139,250,0.25)"/>
+  <text x="1006" y="455" fill="#cebdff" font-family="JetBrains Mono, monospace" font-size="13">ACID TRANSACTIONS</text>
+
+  <!-- CI/CD Infra Bar -->
+  <rect x="90" y="610" width="1200" height="170" rx="6" fill="#0a0a0e" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="125" y="655" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="14">04 // INFRASTRUCTURE &amp; CI/CD PIPELINE</text>
+  <text x="125" y="700" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="600">Docker Containers  →  GitHub Actions  →  AWS EC2 &amp; RDS</text>
+  <text x="125" y="740" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">Migración progresiva desde monolito sin interrupción de servicio en producción.</text>
+
+  <!-- Right Metrics Column -->
+  <rect x="1330" y="250" width="190" height="530" rx="6" fill="#0a0a0e" stroke="rgba(167,139,250,0.2)"/>
+  <text x="1355" y="300" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">ERRORES</text>
+  <text x="1355" y="350" fill="#cebdff" font-family="JetBrains Mono, monospace" font-size="42" font-weight="700">-70%</text>
+  <line x1="1355" y1="395" x2="1495" y2="395" stroke="rgba(255,255,255,0.08)"/>
+  <text x="1355" y="450" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">REGISTROS</text>
+  <text x="1355" y="500" fill="#cebdff" font-family="JetBrains Mono, monospace" font-size="38" font-weight="700">+1,500</text>
+  <line x1="1355" y1="545" x2="1495" y2="545" stroke="rgba(255,255,255,0.08)"/>
+  <text x="1355" y="600" fill="#9e95a8" font-family="JetBrains Mono, monospace" font-size="13">ENTIDADES</text>
+  <text x="1355" y="650" fill="#cebdff" font-family="JetBrains Mono, monospace" font-size="42" font-weight="700">7</text>
+  <text x="1355" y="685" fill="#9e95a8" font-family="Inter, sans-serif" font-size="14">3NF PostgreSQL</text>
+</svg>

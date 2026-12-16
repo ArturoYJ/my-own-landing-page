@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#07070a"/>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="rgba(245,158,11,0.06)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <text x="90" y="95" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="3">SAVIA // HEXAGONAL ARCHITECTURE &amp; RAW SQL ENGINE</text>
+  <text x="90" y="145" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="38" font-weight="700">Plataforma de Abasto Recurrente (Next.js 16 + PostgreSQL)</text>
+
+  <!-- Layer 1: Presentation & Proxy -->
+  <rect x="90" y="220" width="320" height="440" rx="6" fill="#0d0d12" stroke="rgba(245,158,11,0.35)" stroke-width="1.5"/>
+  <text x="120" y="265" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="14">01 // EDGE &amp; PRESENTATION</text>
+  <text x="120" y="305" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">Next.js 16 App Router</text>
+  <rect x="120" y="340" width="260" height="90" rx="4" fill="#14141c" stroke="rgba(245,158,11,0.3)"/>
+  <text x="138" y="372" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="15">src/proxy.ts Guard</text>
+  <text x="138" y="402" fill="#9e95a8" font-family="Inter, sans-serif" font-size="14">JWT HttpOnly + Role Check</text>
+  <text x="120" y="475" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Catálogo dinámico paginado</text>
+  <text x="120" y="510" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Plantillas "Mandado Fijo"</text>
+  <text x="120" y="545" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Dashboard Admin Bento</text>
+  <text x="120" y="595" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="13">React 19 · Tailwind v4</text>
+
+  <line x1="410" y1="440" x2="490" y2="440" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: Domain & Services -->
+  <rect x="500" y="220" width="460" height="440" rx="6" fill="#0d0d12" stroke="#f59e0b" stroke-width="2"/>
+  <text x="530" y="265" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="14">02 // INWARD DOMAIN CORE</text>
+  <text x="530" y="305" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">Services &amp; Pure Types</text>
+
+  <rect x="530" y="335" width="400" height="75" rx="4" fill="#14141c" stroke="rgba(255,255,255,0.12)"/>
+  <text x="550" y="366" fill="#ece9f0" font-family="JetBrains Mono, monospace" font-size="15">AuthService · ProductService</text>
+  <text x="550" y="392" fill="#9e95a8" font-family="Inter, sans-serif" font-size="14">Discriminated Unions + Zod Validation</text>
+
+  <rect x="530" y="430" width="400" height="95" rx="4" fill="rgba(245,158,11,0.08)" stroke="rgba(245,158,11,0.4)"/>
+  <text x="550" y="462" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="15">SubscriptionService + OrderService</text>
+  <text x="550" y="490" fill="#cfc8da" font-family="Inter, sans-serif" font-size="14">Idempotent Lazy Order Generator</text>
+  <text x="550" y="512" fill="#9e95a8" font-family="Inter, sans-serif" font-size="13">Reglas de entrega programada (Mar / Vie)</text>
+
+  <text x="530" y="575" fill="#9e95a8" font-family="Inter, sans-serif" font-size="15">Cero dependencias hacia Express, Next o pg.</text>
+  <text x="530" y="610" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="13">TypeScript Strict · Zero any</text>
+
+  <line x1="960" y1="440" x2="1040" y2="440" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: Repositories & PostgreSQL -->
+  <rect x="1050" y="220" width="460" height="440" rx="6" fill="#0d0d12" stroke="rgba(245,158,11,0.35)" stroke-width="1.5"/>
+  <text x="1080" y="265" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="14">03 // INFRASTRUCTURE ADAPTERS</text>
+  <text x="1080" y="305" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">Raw SQL &amp; PostgreSQL</text>
+  <rect x="1080" y="340" width="400" height="100" rx="4" fill="#14141c" stroke="rgba(255,255,255,0.12)"/>
+  <text x="1100" y="372" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="15">withTransaction() Wrapper</text>
+  <text x="1100" y="402" fill="#9e95a8" font-family="Inter, sans-serif" font-size="14">BEGIN → Parameterized pg Queries → COMMIT</text>
+  <text x="1100" y="425" fill="#9e95a8" font-family="Inter, sans-serif" font-size="14">ROLLBACK automático ante fallos</text>
+  <text x="1080" y="490" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Sin ORM: control total de índices y joins</text>
+  <text x="1080" y="525" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Docker Compose + init.sql reproducible</text>
+  <text x="1080" y="560" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Suite E2E verificada con Playwright</text>
+
+  <!-- Footer Strip -->
+  <rect x="90" y="705" width="1420" height="105" rx="6" fill="#0a0a0e" stroke="rgba(255,255,255,0.08)"/>
+  <text x="130" y="750" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="14">VERIFICATION &amp; SECURITY</text>
+  <text x="130" y="782" fill="#cfc8da" font-family="Inter, sans-serif" font-size="17">Playwright E2E  ·  JWT HttpOnly SameSite=Lax  ·  Zero ORM Overhead  ·  Atomic PostgreSQL Transactions</text>
+</svg>

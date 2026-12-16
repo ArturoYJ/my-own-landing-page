@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#07070a"/>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="rgba(52,211,153,0.06)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <text x="90" y="95" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="3">HUGIN &amp; MUNIN // ZOOMAT HEXAGONAL ARCHITECTURE</text>
+  <text x="90" y="145" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="38" font-weight="700">Centralización de +200 Especies Protegidas</text>
+
+  <!-- Driving Adapter: Angular + Ktor -->
+  <rect x="90" y="240" width="340" height="390" rx="6" fill="#0d0d12" stroke="rgba(52,211,153,0.35)" stroke-width="1.5"/>
+  <text x="120" y="285" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="14">DRIVING ADAPTERS</text>
+  <text x="120" y="325" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="25" font-weight="700">Angular SPA + Ktor</text>
+  <text x="120" y="370" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Registro clínico y taxonómico</text>
+  <text x="120" y="405" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Conteo y bajas en tiempo real</text>
+  <text x="120" y="440" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Controladores HTTP Ktor</text>
+  <rect x="120" y="520" width="270" height="65" rx="4" fill="#14141c" stroke="rgba(52,211,153,0.25)"/>
+  <text x="140" y="558" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="14">DTO → Inbound Port</text>
+
+  <line x1="430" y1="435" x2="520" y2="435" stroke="#34d399" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Hexagon Core -->
+  <rect x="530" y="210" width="510" height="450" rx="6" fill="#0d0d12" stroke="#34d399" stroke-width="2"/>
+  <text x="565" y="255" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="14">CORE DOMAIN // KOTLIN PURE</text>
+  <text x="565" y="298" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700">Reglas de Conservación</text>
+  <rect x="565" y="335" width="440" height="90" rx="4" fill="#14141c" stroke="rgba(255,255,255,0.1)"/>
+  <text x="588" y="370" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="15">Ports (Interfaces Puras)</text>
+  <text x="588" y="400" fill="#9e95a8" font-family="Inter, sans-serif" font-size="14">SpeciesRepository · CensusUseCase · ReportPort</text>
+  <rect x="565" y="450" width="440" height="150" rx="4" fill="rgba(52,211,153,0.07)" stroke="rgba(52,211,153,0.3)"/>
+  <text x="588" y="485" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="600">Impacto Operativo ZOOMAT</text>
+  <text x="588" y="522" fill="#cfc8da" font-family="Inter, sans-serif" font-size="16">• Generación de reportes: de días a segundos</text>
+  <text x="588" y="555" fill="#cfc8da" font-family="Inter, sans-serif" font-size="16">• Trazabilidad histórica sin pérdida de registros</text>
+
+  <line x1="1040" y1="435" x2="1130" y2="435" stroke="#34d399" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Driven Adapter: PostgreSQL -->
+  <rect x="1140" y="240" width="370" height="390" rx="6" fill="#0d0d12" stroke="rgba(52,211,153,0.35)" stroke-width="1.5"/>
+  <text x="1170" y="285" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="14">DRIVEN ADAPTER</text>
+  <text x="1170" y="325" fill="#ece9f0" font-family="Space Grotesk, sans-serif" font-size="25" font-weight="700">PostgreSQL</text>
+  <text x="1170" y="370" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Modelo E-R normalizado</text>
+  <text x="1170" y="405" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• +200 especies registradas</text>
+  <text x="1170" y="440" fill="#9e95a8" font-family="Inter, sans-serif" font-size="16">• Migración desde papel</text>
+  <rect x="1170" y="520" width="290" height="65" rx="4" fill="#14141c" stroke="rgba(52,211,153,0.25)"/>
+  <text x="1190" y="558" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="14">Outbound Port Impl</text>
+
+  <text x="90" y="775" fill="#6e6778" font-family="JetBrains Mono, monospace" font-size="15">Zoológico Miguel Álvarez del Toro (Chiapas, MX) · Kotlin / Ktor · Angular · PostgreSQL</text>
+</svg>
